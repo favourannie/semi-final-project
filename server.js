@@ -11,6 +11,10 @@ const app = express();
 app.use(express.json());
 app.use("/api/v1/", userRouter);
 
+app.get('/', (req, res)=>{
+    res.send("Welcome to my Semi Final Project");
+});
+
 app.use((err, req, res, next) => {
     if(err){
         return res.status(500).json({
@@ -28,5 +32,5 @@ mongoose
     });
 })
     .catch((error)=>{
-    console.log("Error connecting to the database", error);
+    console.log("Error connecting to the database", error.message);
 });
