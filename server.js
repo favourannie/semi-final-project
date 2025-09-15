@@ -1,6 +1,7 @@
 require('dotenv').config();
 const express = require('express');
 const mongoose = require('mongoose');
+const cors = require("cors")
 
 const PORT = process.env.PORT || 3000;
 const userRouter = require('./routes/userrouter');
@@ -9,6 +10,7 @@ const db = process.env.DATABASE_URI;
 
 const app = express();
 app.use(express.json());
+app.use(cors())  //for frontend
 app.use("/api/v1/", userRouter);
 
 app.use((err, req, res, next) => {
