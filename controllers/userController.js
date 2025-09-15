@@ -11,6 +11,7 @@ exports.register = async (req, res) => {
         message: "This user already exists",
       });
     }
+
     const saltRound = await bcrypt.genSalt(10);
     const hashPassword = await bcrypt.hash(password, saltRound);
     const user = new userModel({
@@ -49,3 +50,25 @@ exports.getAll = async (req, res) => {
     });
   }
 };
+
+
+exports.getOne = async (req,res) =>{
+  try {
+    const {id} = req.params
+    if(!id){
+      return res.status(400).json({
+        message: `User with ${id} not found`
+      })
+    }
+    const user = await userModel.findById(id)
+     res.status(200).json({
+      message: "User found",
+      data: user
+     })
+  } catch (error) {
+    res.status(500).json({
+      message: "Internal Server Error",
+      error: error.message
+    })
+  }
+}
